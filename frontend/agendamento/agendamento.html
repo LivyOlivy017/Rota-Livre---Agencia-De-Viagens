@@ -2,45 +2,56 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="agendamento.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agência Destino Certo</title>
+  <title>Agendamento - Rota Livre</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <link rel="stylesheet" href="agendamento.css">
 </head>
 <body>
-  <header>
-    <h1>Alpes Suiços</h1>
-    </header>
-  <div class="pagamento" id="pagamento">
-  <h2>Agendamento</h2>
-    <div>
-      <input id="nomep" type="text" placeholder="Nome completo" required>
-      <input id="email" type="email" placeholder="E-mail" required>
-      
-      <input type="number" id="numHospedes" placeholder="Número de Hóspedes" required value="1" min="1" oninput="calcularPreco()">
-      
-      <div class="preco-total-container">
-          <p>Valor Total: <span id="precoTotal">R$ 150,00</span></p>
-          <p class="detalhe-base">Preço base para 1 hóspede: R$ 150,00</p>
+  <header class="topo">
+    <a class="marca" href="../inicio/inicio.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26c8 0 4-10 12-10s6-10 12-10" fill="none" stroke="#F4B400" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 7"/></svg> Rota Livre</a>
+    <nav><a href="../inicio/inicio.html#destinos">Voltar aos destinos</a></nav>
+  </header>
+
+  <main class="agenda">
+    <section>
+      <h1 id="destino">Agendar hospedagem</h1>
+      <p class="sub">Preencha os dados e confirme sua reserva.</p>
+
+      <label for="nomep">Nome completo</label>
+      <input id="nomep" type="text" required autocomplete="name">
+
+      <label for="email">E-mail</label>
+      <input id="email" type="email" placeholder="voce@email.com" required autocomplete="email">
+
+      <label for="numHospedes">Número de hóspedes</label>
+      <input type="number" id="numHospedes" value="1" min="1" required>
+
+      <div class="duas">
+        <div><label for="date_i">Entrada</label><input type="date" id="date_i" required></div>
+        <div><label for="date_f">Saída</label><input type="date" id="date_f" required></div>
       </div>
-      <input type="date" name="" id="date_i">
-      <input type="date" name="" id="date_f">
 
-      <select required>
-        <option value="">Forma de pagamento</option>
+      <label for="forma_pag">Forma de pagamento</label>
+      <select id="forma_pag" required>
+        <option value="">Escolha uma opção</option>
         <option value="pix">PIX</option>
-        <option value="cartao">Cartão de Crédito</option>
-        <option value="boleto">Boleto Bancário</option>
+        <option value="cartao">Cartão de crédito</option>
+        <option value="boleto">Boleto bancário</option>
       </select>
-      <a href="" style="text-decoration: none;">
-        <button type="button" id="cadastrarAgendamento">Finalizar Agendamento</button>
-      </a>
-    </div>
-  </div>
 
-  <footer>
-    <p> &copy; 2025 Destino Certo - Todos os direitos reservados</p>
-  </footer>
+      <button type="button" class="btn btn-verde" id="cadastrarAgendamento">Confirmar agendamento</button>
+    </section>
 
-   <script src="agendamento.js"></script>
+    <aside class="resumo">
+      <p>Valor total</p>
+      <strong id="precoTotal">R$ 150,00</strong>
+      <hr>
+      <p>R$ 150,00 por hóspede</p>
+    </aside>
+  </main>
+
+  <footer>&copy; 2026 Rota Livre - Todos os direitos reservados</footer>
+  <script type="module" src="agendamento.js"></script>
 </body>
 </html>
