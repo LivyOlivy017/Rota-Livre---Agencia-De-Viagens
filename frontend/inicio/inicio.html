@@ -1,117 +1,92 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Destino Certo - Sua Agência de Viagem</title>
-    <link rel="stylesheet" href="inicio.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rota Livre - Sua agência de viagem</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <link rel="stylesheet" href="inicio.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
 <body>
-    <header class="header">
-        <div class="container">
-            <h1 class="logo">
-                <i class="fas fa-plane"></i>
-                Destino Certo
-            </h1>
-            <nav class="nav">
-                <a href="#" class="nav-item">Início</a>
-                <a href="#destinos" class="nav-item">Destinos</a>
-                <a href="#servicos" class="nav-item">Serviços</a>
-                <button id="login-btn">Login</button>
-                <button id="sair-btn">Sair</button>
-            </nav>
-        </div>
-    </header>
-    <main class="main_default">
-        <section class="hero">
-            <div class="container">
-                <i class="fas fa-map-marked-alt hero-icon"></i>
-                <h2>Sua próxima aventura começa aqui.</h2>
-                <p>Encontre os melhores destinos e pacotes de viagem com a gente.</p>
-                <a href="#destinos" class="cta-button">Ver Destinos</a>
-            </div>
-        </section>
+  <header class="topo">
+    <a class="marca" href="inicio.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26c8 0 4-10 12-10s6-10 12-10" fill="none" stroke="#F4B400" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 7"/></svg> Rota Livre</a>
+    <nav>
+      <a href="#destinos">Destinos</a>
+      <a href="#servicos">Serviços</a>
+      <button class="btn" id="login-btn">Entrar</button>
+      <button class="btn btn-claro" id="sair-btn">Sair</button>
+    </nav>
+  </header>
 
-        <section id="destinos" class="section destinos">
-            <div class="container">
-                <h3>Destinos em Destaque</h3>
-                <p class="section-subtitle">Lugares incríveis para explorar, sem sair do orçamento.</p>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Escolha o destino. A rota é livre.</h1>
+        <p>Hospedagem nos lugares que você sempre quis conhecer, com preço claro: R$ 150,00 por hóspede.</p>
+        <a class="btn" href="#destinos">Ver destinos</a>
+      </div>
+      <div class="placa">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Rota ligando Ilhas Gregas, Roma Antiga e Alpes Suíços">
+          <path class="rota" d="M30 270C150 270 60 160 190 150S330 60 370 30" fill="none" stroke="#F4B400" stroke-width="7" stroke-linecap="round" stroke-dasharray="20 16"/>
+          <g fill="#fff" font-size="17" font-weight="600">
+            <circle cx="30" cy="270" r="11"/><text x="50" y="262">Ilhas Gregas</text>
+            <circle cx="190" cy="150" r="11"/><text x="208" y="146">Roma Antiga</text>
+            <circle cx="370" cy="30" r="11" fill="#F4B400"/><text x="348" y="26" text-anchor="end">Alpes Suíços</text>
+          </g>
+        </svg>
+      </div>
+    </section>
 
-                <div class="cards-grid">
-                    <div class="card">
-                        <div class="card-icon"><i class="fas fa-mountain"></i></div>
-                        <h4 class="card-title">Alpes Suíços</h4>
-                        <p class="card-text">Picos nevados, lagos de águas cristalinas e trilhas inesquecíveis.</p>
-                        <a href="../agendamento/agendamento.html" target="_blank" class="card-link">
-                            Explorar <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
+    <section class="destinos" id="destinos">
+      <h2>Para onde você quer ir?</h2>
+      <div class="trilha">
+        <article class="parada">
+          <div>
+            <h3>Alpes Suíços</h3>
+            <p>Picos nevados, lagos de águas cristalinas e trilhas inesquecíveis.</p>
+          </div>
+          <div class="acao"><span>R$ 150,00 por hóspede</span><a class="btn btn-verde" href="../agendamento/agendamento.html?destino=Alpes%20Su%C3%AD%C3%A7os">Reservar</a></div>
+        </article>
+        <article class="parada">
+          <div>
+            <h3>Ilhas Gregas</h3>
+            <p>Sol, mar azul-turquesa e vilarejos encantadores te esperam.</p>
+          </div>
+          <div class="acao"><span>R$ 150,00 por hóspede</span><a class="btn btn-verde" href="../agendamento/agendamento.html?destino=Ilhas%20Gregas">Reservar</a></div>
+        </article>
+        <article class="parada">
+          <div>
+            <h3>Roma Antiga</h3>
+            <p>História, arte e a culinária mais saborosa em uma só viagem.</p>
+          </div>
+          <div class="acao"><span>R$ 150,00 por hóspede</span><a class="btn btn-verde" href="../agendamento/agendamento.html?destino=Roma%20Antiga">Reservar</a></div>
+        </article>
+      </div>
+    </section>
 
-                    <div class="card">
-                        <div class="card-icon"><i class="fas fa-umbrella-beach"></i></div>
-                        <h4 class="card-title">Ilhas Gregas</h4>
-                        <p class="card-text">Sol, mar azul-turquesa e vilarejos encantadores te esperam.</p>
-                        <a href="../agendamento/agendamento.html" target="_blank" class="card-link">
-                            Explorar <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
+    <section class="servicos" id="servicos">
+      <h2>O que cuidamos para você</h2>
+      <ul>
+        <li><i class="fa-solid fa-suitcase-rolling" aria-hidden="true"></i><h3>Pacotes personalizados</h3><p>Roteiro montado do seu jeito.</p><button class="btn btn-claro" id="Pacote">Saiba mais</button></li>
+        <li><i class="fa-solid fa-hotel" aria-hidden="true"></i><h3>Reservas de hotéis</h3><p>Conforto e boa localização.</p><button class="btn btn-claro" id="Reserva">Saiba mais</button></li>
+        <li><i class="fa-solid fa-plane" aria-hidden="true"></i><h3>Passagens aéreas</h3><p>As melhores tarifas para voar.</p><button class="btn btn-claro" id="Passagens">Saiba mais</button></li>
+      </ul>
+    </section>
+  </main>
 
-                    <div class="card">
-                        <div class="card-icon"><i class="fas fa-landmark"></i></div>
-                        <h4 class="card-title">Roma Antiga</h4>
-                        <p class="card-text">História, arte e a culinária mais saborosa em uma só viagem.</p>
-                        <a href="../agendamento/agendamento.html" target="_blank" class="card-link">
-                            Explorar <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <footer>&copy; 2026 Rota Livre - Todos os direitos reservados</footer>
 
-        <section id="servicos" class="section servicos">
-            <div class="container">
-                <h3>Nossos Serviços</h3>
-                <p class="section-subtitle">Planejamos cada detalhe para você ter a melhor experiência.</p>
+  <dialog id="dialog">
+    <button class="fechar" aria-label="Fechar">&times;</button>
+    <div class="texto-pacote">
+      <h2 id="titulo_modal"></h2>
+      <p id="texto_modal"></p>
+      <p id="texto_modal2"></p>
+      <p class="emoji" id="mensagem_emoji_modal"></p>
+    </div>
+  </dialog>
 
-                <div class="services-grid">
-                    <div class="service-item">
-                        <i class="fas fa-ticket-alt"></i>
-                        <h4>Pacotes Personalizados</h4>
-                        <p>Criamos experiências únicas de viagem sob medida para você.</p>
-                        <button id="Pacote">Pacotes Personalizados</button>
-                    </div>
-                    <div class="service-item">
-                        <i class="fas fa-hotel"></i>
-                        <h4>Reservas de Hotéis</h4>
-                        <p>Oferecemos opções exclusivas para hospedagem de qualidade.</p>
-                        <button id="Reserva">Reservas de Hotéis</button>
-                    </div>
-                    <div class="service-item">
-                        <i class="fas fa-plane"></i>
-                        <h4>Passagens Aéreas</h4>
-                        <p>Conectamos você aos destinos mais incríveis com tarifas competitivas.</p>
-                        <button id="Passagens">Passagens Aéreas</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-     <dialog id="dialog">
-        <div class="cabeca">
-            <button class="fechar">❌</button>
-        </div>
-        <section class="texto-pacote">
-            <h2 id="titulo_modal"></h2>
-            <p id="texto_modal"></p>
-            <p id="texto_modal2"></p>
-            <p id="mensagem_emoji_modal" class="emoji"></p>
-        </section>
-    </dialog>
-    <script src="inicio.js"></script>
+  <script src="inicio.js"></script>
 </body>
-
 </html>
