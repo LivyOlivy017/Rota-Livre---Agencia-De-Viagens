@@ -1,40 +1,31 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Login - Destino Certo</title>
-
-    <link rel="stylesheet" href="login.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar - Rota Livre</title>
+  <link rel="stylesheet" href="../estilos.css">
 </head>
-
 <body>
-
-    <div class="container">
-
-        <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1a73e8"><path d="M245-400q-51-64-78-141t-27-159q0-27 3-54t9-54l-70 70-42-42 140-140 140 140-42 42-65-64q-7 25-10 50.5t-3 51.5q0 70 22.5 135.5T288-443l-43 43Zm413 273q-23 8-46.5 7.5T566-131L304-253l18-40q10-20 28-32.5t40-14.5l68-5-112-307q-6-16 1-30.5t23-20.5q16-6 30.5 1t20.5 23l148 407-100 7 131 61q7 3 15 3.5t15-1.5l157-57q31-11 45-41.5t3-61.5l-55-150q-6-16 1-30.5t23-20.5q16-6 30.5 1t20.5 23l55 150q23 63-4.5 122.5T815-184l-157 57Zm-90-265-54-151q-6-16 1-30.5t23-20.5q16-6 30.5 1t20.5 23l55 150-76 28Zm113-41-41-113q-6-16 1-30.5t23-20.5q16-6 30.5 1t20.5 23l41 112-75 28Zm8 78Z"/></svg> Destino Certo</div>
-
-        <form>
-            
-                    <label>Email:</label>
-                    <input id="email" type="email" placeholder="Digite seu Email..">
-            
-                    <label>Senha:</label>
-                    <input id="senha" type="password" placeholder="Digite sua Senha..">
-            
-                    <br>
-            
-                    <button type="submit" id="login">Entrar</button>
-                <p>Sem cadastro? <a href="../cadastro/cadastra-se.html">Cadastrar</a></p>
-        </form>
-
-    </div>
-
-<script type="module" src="./login.js"></script>
+  <main class="auth">
+    <aside class="auth-painel">
+      <a class="marca" href="../inicio/inicio.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26c8 0 4-10 12-10s6-10 12-10" fill="none" stroke="#F4B400" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 7"/></svg> Rota Livre</a>
+      <svg class="rota" viewBox="0 0 400 260" aria-hidden="true"><path d="M20 240C140 240 60 130 190 130S300 40 380 20" fill="none" stroke="#F4B400" stroke-width="7" stroke-linecap="round" stroke-dasharray="20 16"/><circle cx="20" cy="240" r="11" fill="#fff"/><circle cx="380" cy="20" r="11" fill="#F4B400"/></svg>
+      <p class="auth-frase">Para onde vamos?</p>
+    </aside>
+    <section class="auth-form">
+      <h1>Entrar</h1>
+      <p class="sub">Acesse sua conta para reservar sua hospedagem.</p>
+      <form>
+        <label for="email">E-mail</label>
+        <input id="email" type="email" placeholder="voce@email.com" required autocomplete="email">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" required autocomplete="current-password">
+        <button type="submit" class="btn btn-verde">Entrar</button>
+      </form>
+      <p class="troca">Ainda não tem conta? <a href="../cadastro/cadastra-se.html">Cadastre-se</a></p>
+    </section>
+  </main>
+  <script type="module" src="./login.js"></script>
 </body>
-
 </html>
