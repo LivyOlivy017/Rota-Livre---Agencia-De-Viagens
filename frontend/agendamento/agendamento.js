@@ -1,105 +1,93 @@
-const PRECO_BASE = 150.0;
-const HOSPERES_BASE = 1;
-let hospedes_atual = 1;
-const PRECO_ADICIONAL_POR_HOSPEDE = 150.0;
-const total = document.querySelector("#precoTotal");
-const botao_comprar = document.createElement("button");
-botao_comprar.innerText = "Finalizar Pedido";
-let precoFinal = PRECO_BASE;
 import api from "../api.js";
+
+// mostra o destino escolhido na página inicial (?destino=...)
+const destino = new URLSearchParams(location.search).get("destino");
+if (destino) document.querySelector("#destino").textContent = destino;
+
+const PRECO_POR_HOSPEDE = 150;
+const total = document.querySelector("#precoTotal");
+const inputHospedes = document.querySelector("#numHospedes");
 
 function formatarMoeda(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
+// Total = hóspedes x preço por hóspede, calculado direto (sem estado acumulado)
 function calcularPreco() {
-  const numHospedesInput = document.getElementById("numHospedes");
-  let numHospedes = parseInt(numHospedesInput.value);
+  let numHospedes = parseInt(inputHospedes.value);
 
   if (isNaN(numHospedes) || numHospedes < 1) {
     numHospedes = 1;
-    numHospedesInput.value = 1;
+    inputHospedes.value = 1;
   }
 
-  if (numHospedes > hospedes_atual) {
-    const hospedesExtras = numHospedes - HOSPERES_BASE;
-    precoFinal += hospedesExtras * PRECO_ADICIONAL_POR_HOSPEDE;
-
-    hospedes_atual += 1;
-    total.innerText = formatarMoeda(precoFinal);
-    return;
-  }
-
-  if (numHospedes < hospedes_atual) {
-    precoFinal = numHospedes * PRECO_BASE;
-    hospedes_atual -= 1;
-    total.innerText = formatarMoeda(precoFinal);
-    return;
-  }
+  total.innerText = formatarMoeda(numHospedes * PRECO_POR_HOSPEDE);
 }
 
+// substitui o oninput="..." que estava no HTML
+inputHospedes.addEventListener("input", calcularPreco);
 calcularPreco();
 
-function formatardata(data) {
-  const dia = String(data.getDate()).padStart(2, "0");
-  const mes = String(data.getMonth() + 1).padStart(2, "0");
-  const ano = data.getFullYear();
+document.querySelector("#cadastrarAgendamento").addEventListener("click", async (event) => {
+  event.preventDefault();
 
-  return `${dia}/${mes}/${ano}`;
-}
-function converterDataInput(dataString) {
-  const [ano, mes, dia] = dataString.split("-");
-  return new Date(ano, mes - 1, dia); // aqui evita o problema de fuso
-}
+  // precisa estar logado para agendar
+  const token = localStorage.getItem("token");
+  if (!token) {
+    alert("Faça login para agendar.");
+    window.location.href = "../login/login.html";
+    return;
+  }
 
+  const nome_comp = document.querySelector("#nomep").value.trim();
+  const email = document.querySelector("#email").value.trim();
+  const num_pessoas = document.querySelector("#numHospedes").value;
+  const forma_pag = document.querySelector("#forma_pag").value;
+  const data_inicio = document.querySelector("#date_i").value; // aaaa-mm-dd
+  const data_fim = document.querySelector("#date_f").value;
 
-document
-  .querySelector("#cadastrarAgendamento")
-  .addEventListener("click", async (event) => {
-    event.preventDefault();
+  if (!nome_comp || !email || !forma_pag) {
+    alert("Preencha nome, email e forma de pagamento.");
+    return;
+  }
+  if (!data_inicio || !data_fim) {
+    alert("Informe as datas de início e fim.");
+    return;
+  }
 
-    const nomecomp = document.querySelector("#nomep").value;
-    const email = document.querySelector("#email").value;
-    const numHospedes = document.querySelector("#numHospedes").value;
-    const forma_pag = document.querySelector("select").value;
-    const data_inicio = document.querySelector("#date_i").value;
-    const data_fim = document.querySelector("#date_f").value;
-    console.log(data_fim)
-    const hoje = formatardata(new Date());
-    const inicio = formatardata(converterDataInput(data_inicio));
-    const fim = formatardata(converterDataInput(data_fim));
+  // "sv-SE" devolve aaaa-mm-dd no horário local, igual ao formato do input date
+  const hoje = new Date().toLocaleDateString("sv-SE");
 
-    console.log(inicio, fim, hoje);
-    if (inicio < hoje) {
-      alert("A data de início não pode ser menor que hoje.");
-      return;
-    }
+  if (data_inicio < hoje) {
+    alert("A data de início não pode ser anterior a hoje.");
+    return;
+  }
+  if (data_fim < data_inicio) {
+    alert("A data final não pode ser anterior à data de início.");
+    return;
+  }
 
-    if (fim < inicio) {
-      alert("A data  final não pode ser anterior a data de início.");
-      return;
-    }
-
-
-    const res = await fetch(`http://${api}/Criar_Agendamento`, {
+  try {
+    const res = await fetch(`${api}/Criar_Agendamento`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({
-        nome_comp: nomecomp,
-        email,
-        num_pessoas: numHospedes,
-        forma_pag,
-        valor: precoFinal,
-        data_inicio,
-        data_fim,
-      }),
+      // o valor NÃO é enviado: o servidor calcula
+      body: JSON.stringify({ nome_comp, email, num_pessoas, forma_pag, data_inicio, data_fim }),
     });
 
-    if (res.ok) {
-      alert("Agendamento realizado com sucesso!");
-    } else {
-      alert("Erro ao realizar agendamento.");
+    if (res.status === 401) {
+      localStorage.clear();
+      alert("Sessão expirada. Faça login novamente.");
+      window.location.href = "../login/login.html";
+      return;
     }
-  });
+
+    const dados = await res.json();
+    alert(res.ok ? "Agendamento realizado com sucesso!" : dados.erro || "Erro ao realizar agendamento.");
+  } catch {
+    alert("Não foi possível conectar ao servidor.");
+  }
+});
