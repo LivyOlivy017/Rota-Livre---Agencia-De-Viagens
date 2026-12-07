@@ -1,42 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recuperar Senha - Agência de Viagem</title>
-    <link rel="stylesheet" href="senha.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar senha - Rota Livre</title>
+  <link rel="stylesheet" href="../estilos.css">
 </head>
 <body>
-
-    <div class="forgot-container">
-        <div class="forgot-box">
-            <h1 class="logo">
-                <i class="fas fa-paper-plane"></i>
-                Destino Certo
-            </h1>
-            <h2>Recuperar Senha</h2>
-            <p>
-                Insira o seu endereço de e-mail abaixo. Enviaremos um link para você redefinir sua senha.
-            </p>
-
-            <form id="forgotPasswordForm">
-                <div class="input-group">
-                    <label for="email">E-mail</label>
-                    <input type="email" id="email" name="email" placeholder="seu-email@exemplo.com" required>
-                </div>
-                
-                <button type="submit" class="send-button">Enviar link de redefinição</button>
-            </form>
-
-            
-            <p class="back-to-login">
-                Lembrou da sua senha? <a href="../login/login.html">Voltar para o login</a>
-            </p>
-        </div>
-    </div>
-
-    <script src="forgot-password.js"></script>
+  <main class="auth">
+    <aside class="auth-painel">
+      <a class="marca" href="../inicio/inicio.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26c8 0 4-10 12-10s6-10 12-10" fill="none" stroke="#F4B400" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 7"/></svg> Rota Livre</a>
+      <svg class="rota" viewBox="0 0 400 260" aria-hidden="true"><path d="M20 240C140 240 60 130 190 130S300 40 380 20" fill="none" stroke="#F4B400" stroke-width="7" stroke-linecap="round" stroke-dasharray="20 16"/><circle cx="20" cy="240" r="11" fill="#fff"/><circle cx="380" cy="20" r="11" fill="#F4B400"/></svg>
+      <p class="auth-frase">Vamos recuperar seu acesso.</p>
+    </aside>
+    <section class="auth-form">
+      <h1>Recuperar senha</h1>
+      <p class="sub">A recuperação por e-mail ainda não está disponível. Enquanto isso, fale com a agência para redefinir sua senha.</p>
+      <form>
+        <label for="email">E-mail da conta</label>
+        <input id="email" type="email" placeholder="voce@email.com" disabled>
+        <button type="button" class="btn btn-verde" disabled>Enviar link</button>
+      </form>
+      <p class="troca"><a href="../login/login.html">Voltar para o login</a></p>
+    </section>
+  </main>
 </body>
 </html>
